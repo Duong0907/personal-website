@@ -1,6 +1,7 @@
 'use client';
 import { Card } from '@/components/ui/card';
 import { ExternalLink } from '@/components/ui/external-link';
+import { Typography } from '@/components/ui/typography';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import LanguageIcon from '@material-design-icons/svg/outlined/language.svg';
@@ -107,7 +108,9 @@ export function ProjectCard({
             priority={priority}
             className="size-14 shrink-0 rounded-lg object-cover"
           />
-          <h2 className="text-2xl font-semibold leading-tight">{name}</h2>
+          <Typography variant="h2" weight="bold" className="leading-tight">
+            {name}
+          </Typography>
         </div>
 
         <p className="wrap-break-word text-base text-foreground/80">{features}</p>
@@ -115,7 +118,7 @@ export function ProjectCard({
         <TechList technologies={technologies} />
 
         <ProjectLinks
-          storyHref={`/articles/${id}`}
+          storyHref={`/projects/${id}`}
           githubFrontendUrl={githubFrontendUrl}
           githubBackendUrl={githubBackendUrl}
           websiteUrl={websiteUrl}

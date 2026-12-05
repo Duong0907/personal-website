@@ -39,14 +39,6 @@ describe('NavBarItem', () => {
     expect(screen.getByRole('link', { name: 'Projects' })).toHaveAttribute('aria-current', 'page');
   });
 
-  it('does not highlight Projects on an article page', () => {
-    setMockPathname('/articles/abc');
-
-    render(<NavBarItem title="Projects" href="/projects" />);
-
-    expect(screen.getByRole('link', { name: 'Projects' })).not.toHaveAttribute('aria-current');
-  });
-
   it('highlights Home only on the root path', () => {
     setMockPathname('/projects');
 
