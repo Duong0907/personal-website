@@ -13,10 +13,10 @@ describe('NavBar', () => {
     expect(screen.getByRole('link', { name: 'aboutMe' })).toHaveAttribute('href', '/about');
   });
 
-  it('does not link the hidden blog page', () => {
+  it('links the blog page', () => {
     render(<NavBar />);
 
-    expect(screen.queryByRole('link', { name: 'blog' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'blog' })).toHaveAttribute('href', '/blog');
   });
 
   it('renders the logo and the right-side controls', () => {

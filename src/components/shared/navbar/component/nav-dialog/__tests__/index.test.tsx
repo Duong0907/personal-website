@@ -30,7 +30,7 @@ describe('NavDialog', () => {
     expect(screen.getByRole('link', { name: 'home' })).toHaveAttribute('href', '/');
     expect(screen.getByRole('link', { name: 'projects' })).toHaveAttribute('href', '/projects');
     expect(screen.getByRole('link', { name: 'aboutMe' })).toHaveAttribute('href', '/about');
-    expect(screen.queryByRole('link', { name: 'blog' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'blog' })).toHaveAttribute('href', '/blog');
   });
 
   it('closes when a page link is clicked', async () => {

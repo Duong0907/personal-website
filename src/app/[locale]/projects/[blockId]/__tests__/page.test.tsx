@@ -1,8 +1,8 @@
-import { render, screen } from '@testing-library/react';
+import { render } from '@testing-library/react';
 import { notFound } from 'next/navigation';
 import { getNotionPage } from '@/features/notion/services/page';
 import { getAllProjects, getProjectById } from '@/features/notion/services/project';
-import ArticlePage, { generateMetadata, generateStaticParams } from '../page';
+import ProjectDetailPage, { generateMetadata, generateStaticParams } from '../page';
 
 jest.mock('next/navigation', () => ({ notFound: jest.fn() }));
 jest.mock('@/features/notion/services/page', () => ({ getNotionPage: jest.fn() }));
@@ -11,7 +11,7 @@ jest.mock('@/components/shared/back-button', () => ({ BackButton: () => 'back-bu
 jest.mock('@/components/shared/back-to-top-button', () => ({ GoToTop: () => 'go-to-top' }));
 jest.mock('@/features/contact/contact-cta', () => ({ ContactCta: () => 'contact-cta' }));
 jest.mock('@/features/notion/components/english-only-notice', () => ({ EnglishOnlyNotice: () => null }));
-jest.mock('@/features/projects/project-card', () => ({ ProjectLinks: () => 'project-links' }));
+jest.mock('@/features/projects/project-header', () => ({ ProjectHeader: () => 'project-header' }));
 jest.mock('next/dynamic', () => ({
   __esModule: true,
   default: () =>
@@ -71,37 +71,37 @@ function project(id: string, name = id) {
   };
 }
 
-describe('ArticlePage', () => {
+describe('ProjectDetailPage', () => {
   beforeEach(() => {
     jest.mocked(getProjectById).mockResolvedValue(undefined);
   });
 
   it('loads the Notion page for the blockId and renders it with navigation buttons', async () => {
-    jest.mocked(getNotionPage).mockResolvedValue({ id: 'article-record-map' } as never);
+    jest.mocked(getNotionPage).mockResolvedValue({ id: 'project-record-map' } as never);
 
-    const { container } = render(await ArticlePage({ params: Promise.resolve({ blockId: 'abc' }) }));
+    const { container } = render(await ProjectDetailPage({ params: Promise.resolve({ blockId: 'abc' }) }));
 
     expect(getNotionPage).toHaveBeenCalledWith('abc');
     expect(container).toHaveTextContent('back-button');
-    expect(container).toHaveTextContent('notion-page-renderer:article-record-map');
-    expect(container).toHaveTextContent('notion-page-renderer:article-record-mapcontact-ctago-to-top');
+    expect(container).toHaveTextContent('notion-page-renderer:project-record-map');
+    expect(container).toHaveTextContent('notion-page-renderer:project-record-mapcontact-ctago-to-top');
   });
 
-  it('renders a header with the project name, summary and stack', async () => {
+  it('renders the project header when a project exists', async () => {
     jest.mocked(getNotionPage).mockResolvedValue({ id: 'record' } as never);
     jest.mocked(getProjectById).mockResolvedValue(project('abc', 'Portfolio'));
 
-    render(await ArticlePage({ params: Promise.resolve({ blockId: 'abc' }) }));
+    const { container } = render(await ProjectDetailPage({ params: Promise.resolve({ blockId: 'abc' }) }));
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Portfolio' })).toBeInTheDocument();
-    expect(screen.getByText('Portfolio features')).toBeInTheDocument();
-    expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual(['Next.js', 'Notion']);
+    expect(container).toHaveTextContent('project-header');
   });
 
   it('returns 404 when the Notion page cannot be loaded', async () => {
     jest.mocked(getNotionPage).mockResolvedValue(null);
 
-    await expect(ArticlePage({ params: Promise.resolve({ blockId: 'missing' }) })).rejects.toThrow('NEXT_NOT_FOUND');
+    await expect(ProjectDetailPage({ params: Promise.resolve({ blockId: 'missing' }) })).rejects.toThrow(
+      'NEXT_NOT_FOUND',
+    );
   });
 });
 

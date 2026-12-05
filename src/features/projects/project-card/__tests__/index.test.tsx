@@ -52,12 +52,12 @@ describe('ProjectCard', () => {
     }
   });
 
-  it('links to the article page from the Story link in the same tab', () => {
+  it('links to the project page from the Story link in the same tab', () => {
     render(<ProjectCard {...props} />);
 
     const story = screen.getByRole('link', { name: 'story' });
 
-    expect(story).toHaveAttribute('href', '/articles/p1');
+    expect(story).toHaveAttribute('href', '/projects/p1');
     expect(story).not.toHaveAttribute('target');
   });
 

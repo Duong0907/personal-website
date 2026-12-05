@@ -30,6 +30,7 @@ cp env.example .env.local
 | `NOTION_TOKEN`                                            | Notion integration token                     |
 | `NOTION_DATABASE_ID`                                      | Notion database ID for blog/project content  |
 | `NOTION_DATASOURCE_ID`                                    | Notion data source ID                        |
+| `NOTION_BLOG_DATASOURCE_ID`                               | Notion data source ID for blog posts         |
 | `NOTION_WEBHOOK_SECRET`                                   | Secret for verifying Notion webhook requests |
 | `ABOUT_PAGE_ID`                                           | Notion page ID for the About page content    |
 | `FACEBOOK_URL`, `GITHUB_URL`, `EMAIL_URL`, `LINKEDIN_URL` | Social links shown in the footer             |
@@ -59,7 +60,7 @@ Open [http://localhost:3000](http://localhost:3000) to see the result.
 ```
 src/
   app/
-    [locale]/        # localized routes: home, about, blog, articles, projects
+    [locale]/        # localized routes: home, about, blog, projects (list + [blockId] detail)
     api/              # route handlers (e.g. notion-webhook)
   features/           # feature modules (notion, projects, theme)
   components/         # shared and ui components

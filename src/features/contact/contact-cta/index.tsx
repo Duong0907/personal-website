@@ -10,7 +10,7 @@ export async function ContactCta({ withLeadIn = false }: { withLeadIn?: boolean 
   const t = await getTranslations('contact');
 
   return (
-    <div className="flex flex-col items-center justify-center gap-4">
+    <div className="flex flex-col items-center justify-center gap-4 pt-16">
       {withLeadIn && (
         <Typography variant="body" weight="regular" className="text-center text-lg">
           {t('leadIn')}
