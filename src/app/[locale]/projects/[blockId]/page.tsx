@@ -5,9 +5,9 @@ import { BackButton } from '@/components/shared/back-button';
 import { GoToTop } from '@/components/shared/back-to-top-button';
 import { getAllProjects, getProjectById } from '@/features/notion/services/project';
 import { getNotionPage } from '@/features/notion/services/page';
-import { EnglishOnlyNotice } from '@/features/notion/components/english-only-notice';
 import { ContactCta } from '@/features/contact/contact-cta';
 import { ProjectHeader } from '@/features/projects/project-header';
+import { Comments } from '@/features/comment/comment';
 
 const NotionPageRenderer = dynamic(() =>
   import('@/features/notion/components/notion-page-renderer').then((m) => m.NotionPageRenderer),
@@ -55,11 +55,11 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
 
       {project && <ProjectHeader project={project} />}
 
-      <EnglishOnlyNotice />
-
       <NotionPageRenderer recordMap={recordMap} />
 
       <ContactCta withLeadIn />
+
+      <Comments id={blockId} />
 
       <GoToTop />
     </>
