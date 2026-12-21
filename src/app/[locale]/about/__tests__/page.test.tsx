@@ -14,7 +14,6 @@ jest.mock('next/dynamic', () => ({
       return require('react').createElement('div', { 'data-testid': 'notion-page-renderer' }, recordMap.id);
     },
 }));
-jest.mock('@/features/notion/components/english-only-notice', () => ({ EnglishOnlyNotice: () => null }));
 jest.mock('@/features/contact/contact-cta', () => ({
   ContactCta: () => require('react').createElement('div', { 'data-testid': 'contact-cta' }),
 }));

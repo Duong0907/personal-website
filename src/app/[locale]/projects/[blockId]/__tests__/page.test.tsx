@@ -10,8 +10,8 @@ jest.mock('@/features/notion/services/project', () => ({ getAllProjects: jest.fn
 jest.mock('@/components/shared/back-button', () => ({ BackButton: () => 'back-button' }));
 jest.mock('@/components/shared/back-to-top-button', () => ({ GoToTop: () => 'go-to-top' }));
 jest.mock('@/features/contact/contact-cta', () => ({ ContactCta: () => 'contact-cta' }));
-jest.mock('@/features/notion/components/english-only-notice', () => ({ EnglishOnlyNotice: () => null }));
 jest.mock('@/features/projects/project-header', () => ({ ProjectHeader: () => 'project-header' }));
+jest.mock('@/features/comment/comment', () => ({ Comments: () => 'comments' }));
 jest.mock('next/dynamic', () => ({
   __esModule: true,
   default: () =>
@@ -84,7 +84,7 @@ describe('ProjectDetailPage', () => {
     expect(getNotionPage).toHaveBeenCalledWith('abc');
     expect(container).toHaveTextContent('back-button');
     expect(container).toHaveTextContent('notion-page-renderer:project-record-map');
-    expect(container).toHaveTextContent('notion-page-renderer:project-record-mapcontact-ctago-to-top');
+    expect(container).toHaveTextContent('notion-page-renderer:project-record-mapcontact-ctacommentsgo-to-top');
   });
 
   it('renders the project header when a project exists', async () => {

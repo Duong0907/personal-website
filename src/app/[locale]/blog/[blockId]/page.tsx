@@ -7,8 +7,8 @@ import { getAllBlogPosts, getBlogPostById } from '@/features/notion/services/blo
 import { getNotionPage } from '@/features/notion/services/page';
 import { getReadingMinutes } from '@/features/blog/reading-time';
 import { BlogPostHeader } from '@/features/blog/blog-post-header';
-import { EnglishOnlyNotice } from '@/features/notion/components/english-only-notice';
 import { ContactCta } from '@/features/contact/contact-cta';
+import { Comments } from '@/features/comment/comment';
 
 const NotionPageRenderer = dynamic(() =>
   import('@/features/notion/components/notion-page-renderer').then((m) => m.NotionPageRenderer),
@@ -58,11 +58,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ block
 
       {post && <BlogPostHeader post={post} readingMinutes={readingMinutes} />}
 
-      <EnglishOnlyNotice />
-
       <NotionPageRenderer recordMap={recordMap} />
 
       <ContactCta withLeadIn />
+
+      <Comments id={blockId} />
 
       <GoToTop />
     </>

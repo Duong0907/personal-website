@@ -13,7 +13,7 @@ jest.mock('@/features/blog/blog-post-header', () => ({ BlogPostHeader: () => 'bl
 jest.mock('@/components/shared/back-button', () => ({ BackButton: () => 'back-button' }));
 jest.mock('@/components/shared/back-to-top-button', () => ({ GoToTop: () => 'go-to-top' }));
 jest.mock('@/features/contact/contact-cta', () => ({ ContactCta: () => 'contact-cta' }));
-jest.mock('@/features/notion/components/english-only-notice', () => ({ EnglishOnlyNotice: () => null }));
+jest.mock('@/features/comment/comment', () => ({ Comments: () => 'comments' }));
 jest.mock('next/dynamic', () => ({
   __esModule: true,
   default: () =>
@@ -57,6 +57,7 @@ describe('BlogPostPage', () => {
     expect(container).toHaveTextContent('blog-post-header');
     expect(container).toHaveTextContent('notion-page-renderer:record');
     expect(container).toHaveTextContent('contact-cta');
+    expect(container).toHaveTextContent('comments');
     expect(container).toHaveTextContent('go-to-top');
   });
 
